@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>O2C Prototype</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script
+      id="sap-ui-bootstrap"
+      src="https://ui5.sap.com/resources/sap-ui-core.js"
+      data-sap-ui-theme="sap_fiori_3"
+      data-sap-ui-libs="sap.m,sap.tnt,sap.ui.layout,sap.suite.ui.microchart"
+      data-sap-ui-compatVersion="edge"
+      data-sap-ui-async="true"
+      data-sap-ui-preload="async"
+      data-sap-ui-resourceroots='{
+        "o2c.prototype": "./"
+      }'
+    ></script>
+
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+
+    <script>
+      sap.ui.getCore().attachInit(function () {
+        sap.ui.require(["sap/ui/core/ComponentContainer"], function (ComponentContainer) {
+          new ComponentContainer({
+            name: "o2c.prototype",
+            settings: { id: "o2c" },
+            async: true
+          }).placeAt("content");
+        });
+      });
+    </script>
+  </head>
+  <body class="sapUiBody sapUiSizeCompact">
+    <div id="content"></div>
+  </body>
+</html>

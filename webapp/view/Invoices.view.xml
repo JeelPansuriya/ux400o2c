@@ -1,0 +1,65 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Invoices"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="Invoices">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Billing" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="{i18n>btnCreateInvoice}" icon="sap-icon://add-document" type="Emphasized" press=".onCreateInvoice" visible="{inv>/canInvoice}"/>
+        </Toolbar>
+
+        <Panel headerText="Eligible Orders (Approved, not invoiced)">
+          <Table id="tblEligible" items="{inv>/eligibleOrders}" mode="SingleSelectMaster" growing="true">
+            <columns>
+              <Column><Text text="Order ID"/></Column>
+              <Column><Text text="Customer"/></Column>
+              <Column><Text text="Order Date"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectIdentifier title="{inv>orderId}" />
+                  <Text text="{inv>customerId}"/>
+                  <Text text="{inv>orderDate}"/>
+                  <ObjectNumber number="{inv>totalAmount}" />
+                  <ObjectStatus text="{inv>orderStatus}" state="{path:'inv>orderStatus', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <Panel headerText="Invoices" class="sapUiTinyMarginTop">
+          <Table id="tblInvoices" items="{main>/invoices}" mode="None" growing="true">
+            <columns>
+              <Column><Text text="Invoice ID"/></Column>
+              <Column><Text text="Order ID"/></Column>
+              <Column><Text text="Invoice Date"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column><Text text="Due Date"/></Column>
+              <Column><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectIdentifier title="{main>invoiceId}"/>
+                  <Text text="{main>orderId}" class="mono"/>
+                  <Text text="{main>invoiceDate}"/>
+                  <ObjectNumber number="{main>amount}"/>
+                  <Text text="{main>dueDate}"/>
+                  <ObjectStatus text="{main>invoiceStatus}" state="{path:'main>invoiceStatus', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

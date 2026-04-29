@@ -1,0 +1,87 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.OrderCreate"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form">
+
+  <Page title="Create Order">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Panel headerText="Order Header">
+          <content>
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+              <Label text="Customer" required="true"/>
+              <ComboBox
+                id="cbCustomer"
+                selectedKey="{create>/header/customerId}"
+                items="{main>/customers}"
+                valueState="{create>/vs/customerId}">
+                <core:ListItem xmlns:core="sap.ui.core" key="{main>customerId}" text="{main>customerName}" additionalText="{main>customerId}"/>
+              </ComboBox>
+
+              <Label text="Order Date" required="true"/>
+              <DatePicker value="{create>/header/orderDate}" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd"/>
+
+              <Label text="Total Amount"/>
+              <ObjectNumber number="{create>/header/totalAmount}" />
+            </f:SimpleForm>
+          </content>
+        </Panel>
+
+        <Panel headerText="Items" class="sapUiTinyMarginTop">
+          <content>
+            <Toolbar>
+              <ToolbarSpacer/>
+              <Button text="Add Item" icon="sap-icon://add" press=".onAddItem"/>
+            </Toolbar>
+
+            <Table id="tblItems" items="{create>/items}">
+              <columns>
+                <Column width="18rem"><Text text="Product"/></Column>
+                <Column width="7rem" hAlign="End"><Text text="Qty"/></Column>
+                <Column width="8rem" hAlign="End"><Text text="Unit Price"/></Column>
+                <Column width="10rem" hAlign="End"><Text text="Item Total"/></Column>
+                <Column width="3rem"></Column>
+              </columns>
+
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <ComboBox
+                      width="100%"
+                      selectedKey="{create>productId}"
+                      items="{main>/products}"
+                      selectionChange=".onProductChange">
+                      <core:ListItem xmlns:core="sap.ui.core" key="{main>productId}" text="{main>productName}" additionalText="{main>productId}"/>
+                    </ComboBox>
+
+                    <Input
+                      value="{create>quantity}"
+                      type="Number"
+                      textAlign="End"
+                      liveChange=".onQtyChange"
+                      valueState="{create>vsQty}" />
+
+                    <ObjectNumber number="{create>unitPrice}" />
+
+                    <ObjectNumber number="{create>itemTotal}" />
+
+                    <Button icon="sap-icon://less" type="Transparent" press=".onRemoveItem"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+
+            <Text class="sapUiTinyMarginTop" text="{create>/hint}" />
+          </content>
+        </Panel>
+
+        <Toolbar class="sapUiTinyMarginTop">
+          <ToolbarSpacer/>
+          <Button text="Submit Order" type="Emphasized" icon="sap-icon://accept" press=".onSubmit"/>
+          <Button text="Reset" icon="sap-icon://refresh" press=".onReset"/>
+        </Toolbar>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

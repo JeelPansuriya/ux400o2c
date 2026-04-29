@@ -1,0 +1,64 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Approvals"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form">
+
+  <Page title="Approvals (Credit)">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Credit Approval Queue" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="{i18n>btnApprove}" type="Emphasized" icon="sap-icon://accept" press=".onApprove" visible="{appr>/canDecide}"/>
+          <Button text="{i18n>btnReject}" type="Negative" icon="sap-icon://decline" press=".onReject" visible="{appr>/canDecide}"/>
+        </Toolbar>
+
+        <Table id="tblApprovals" items="{appr>/queue}" mode="SingleSelectMaster" growing="true" selectionChange=".onSelect">
+          <columns>
+            <Column><Text text="Approval ID"/></Column>
+            <Column><Text text="Order ID"/></Column>
+            <Column><Text text="Decision"/></Column>
+            <Column><Text text="Approved By"/></Column>
+            <Column><Text text="Approved On"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <ObjectIdentifier title="{appr>approvalId}"/>
+                <Text text="{appr>orderId}" class="mono"/>
+                <ObjectStatus 
+                  text="{appr>decision}" 
+                  state="{
+                    path: 'appr>decision',
+                    formatter: '.formatter.statusState'
+                  }"/>
+                <Text text="{appr>approvedBy}"/>
+                <Text text="{appr>approvedOn}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+
+        <Panel headerText="Selected Order Context" class="sapUiTinyMarginTop">
+          <content>
+            <f:SimpleForm editable="false" layout="ResponsiveGridLayout">
+              <Label text="Order ID"/>
+              <Text text="{appr>/selected/order/orderId}" class="mono"/>
+              <Label text="Customer"/>
+              <Text text="{appr>/selected/customerText}"/>
+              <Label text="Amount"/>
+              <ObjectNumber number="{appr>/selected/order/totalAmount}"/>
+              <Label text="Credit Status"/>
+              <ObjectStatus text="{appr>/selected/order/creditStatus}" state="{appr>/selected/creditState}"/>
+              <Label text="Order Status"/>
+              <ObjectStatus text="{appr>/selected/order/orderStatus}" state="{appr>/selected/orderState}"/>
+              <Label text="Remarks"/>
+              <Text text="{appr>/selected/approval/remarks}"/>
+            </f:SimpleForm>
+          </content>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

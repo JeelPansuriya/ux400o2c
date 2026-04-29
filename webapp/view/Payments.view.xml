@@ -1,0 +1,92 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Payments"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form">
+
+  <Page title="Payments">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Accounts Receivable" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="{i18n>btnPostPayment}" icon="sap-icon://money-bills" type="Emphasized" press=".onPostPayment" visible="{pay>/canPost}"/>
+        </Toolbar>
+
+        <Panel headerText="Open Invoices">
+          <Table id="tblOpenInv" items="{pay>/openInvoices}" mode="SingleSelectMaster" growing="true" selectionChange=".onSelectInvoice">
+            <columns>
+              <Column><Text text="Invoice ID"/></Column>
+              <Column><Text text="Order ID"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column hAlign="End"><Text text="Paid"/></Column>
+              <Column hAlign="End"><Text text="Remaining"/></Column>
+              <Column><Text text="Due Date"/></Column>
+              <Column><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectIdentifier title="{pay>invoiceId}"/>
+                  <Text text="{pay>orderId}" class="mono"/>
+                  <ObjectNumber number="{pay>amount}"/>
+                  <ObjectNumber number="{pay>paid}"/>
+                  <ObjectNumber number="{pay>remaining}" state="{pay>remainingState}"/>
+                  <Text text="{pay>dueDate}"/>
+                  <ObjectStatus text="{pay>invoiceStatus}" state="{path:'pay>invoiceStatus', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <Panel headerText="Post Payment" class="sapUiTinyMarginTop">
+          <content>
+            <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+              <Label text="Selected Invoice"/>
+              <Text text="{pay>/form/invoiceId}" class="mono"/>
+
+              <Label text="Amount Paid" required="true"/>
+              <Input value="{pay>/form/amountPaid}" type="Number" valueState="{pay>/vs/amountPaid}"/>
+
+              <Label text="Payment Date" required="true"/>
+              <DatePicker value="{pay>/form/paymentDate}" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd"/>
+
+              <Label text="Payment Mode" required="true"/>
+              <Select selectedKey="{pay>/form/paymentMode}">
+                <core:Item xmlns:core="sap.ui.core" key="BANK" text="BANK"/>
+                <core:Item xmlns:core="sap.ui.core" key="CARD" text="CARD"/>
+                <core:Item xmlns:core="sap.ui.core" key="CASH" text="CASH"/>
+              </Select>
+            </f:SimpleForm>
+          </content>
+        </Panel>
+
+        <Panel headerText="Payment History" class="sapUiTinyMarginTop">
+          <Table items="{main>/payments}" growing="true">
+            <columns>
+              <Column><Text text="Payment ID"/></Column>
+              <Column><Text text="Invoice"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column><Text text="Date"/></Column>
+              <Column><Text text="Mode"/></Column>
+              <Column><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectIdentifier title="{main>paymentId}"/>
+                  <Text text="{main>invoiceId}" class="mono"/>
+                  <ObjectNumber number="{main>amountPaid}"/>
+                  <Text text="{main>paymentDate}"/>
+                  <Text text="{main>paymentMode}"/>
+                  <ObjectStatus text="{main>paymentStatus}" state="{path:'main>paymentStatus', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

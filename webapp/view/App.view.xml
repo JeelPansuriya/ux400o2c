@@ -1,0 +1,46 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:tnt="sap.tnt"
+  displayBlock="true">
+
+  <tnt:ToolPage id="toolPage">
+    <tnt:header>
+      <tnt:ToolHeader>
+        <Button icon="sap-icon://home" type="Transparent" press=".onGoHome" />
+        <Title text="{i18n>appTitle}" />
+        <ToolbarSpacer/>
+        <Label text="{i18n>user}" />
+        <Text text="{app>/currentUser/name}" class="mono" />
+        <ToolbarSeparator/>
+        <Label text="{i18n>role}" />
+        <Select width="10rem"
+          selectedKey="{app>/currentUser/role}"
+          items="{app>/roles}"
+          change=".onRoleChange">
+          <core:Item xmlns:core="sap.ui.core" key="{app>key}" text="{app>text}" />
+        </Select>
+      </tnt:ToolHeader>
+    </tnt:header>
+
+    <tnt:sideContent>
+      <tnt:SideNavigation expanded="true" selectedKey="{/selectedKey}">
+        <tnt:NavigationList
+          itemSelect=".onNavSelect"
+          items="{app>/nav}">
+          <tnt:NavigationListItem
+            text="{= ${i18n>${app>textKey}} }"
+            key="{app>key}"
+            icon="{app>icon}"
+            visible="{app>visible}" />
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+
+    <tnt:mainContents>
+      <App id="appNav" />
+    </tnt:mainContents>
+  </tnt:ToolPage>
+
+</mvc:View>

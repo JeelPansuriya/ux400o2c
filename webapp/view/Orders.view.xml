@@ -1,0 +1,41 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Orders"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="Orders">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Sales Orders" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="{i18n>btnView}" icon="sap-icon://display" press=".onView"/>
+          <Button text="Create Order" icon="sap-icon://create-form" type="Emphasized" press=".onCreate" visible="{ord>/canCreate}"/>
+        </Toolbar>
+
+        <Table id="tblOrders" items="{main>/orders}" mode="SingleSelectMaster" growing="true">
+          <columns>
+            <Column><Text text="Order ID"/></Column>
+            <Column><Text text="Customer"/></Column>
+            <Column><Text text="Order Date"/></Column>
+            <Column hAlign="End"><Text text="Total"/></Column>
+            <Column><Text text="Credit Status"/></Column>
+            <Column><Text text="Order Status"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <ObjectIdentifier title="{main>orderId}" />
+                <Text text="{main>customerId}"/>
+                <Text text="{main>orderDate}"/>
+                <ObjectNumber number="{main>totalAmount}" />
+                <ObjectStatus text="{main>creditStatus}" state="{path:'main>creditStatus', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                <ObjectStatus text="{main>orderStatus}" state="{path:'main>orderStatus', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

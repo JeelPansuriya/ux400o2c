@@ -1,0 +1,76 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Reports"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="Reports">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Operational Reports" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="Refresh" icon="sap-icon://refresh" press=".onRefresh"/>
+        </Toolbar>
+
+        <Panel headerText="Orders by Status">
+          <Table items="{rep>/ordersByStatus}">
+            <columns>
+              <Column><Text text="Status"/></Column>
+              <Column hAlign="End"><Text text="Count"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectStatus text="{rep>status}" state="{path:'rep>status', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                  <Text text="{rep>count}" textAlign="End"/>
+                  <Text text="{rep>amount}" textAlign="End"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <Panel headerText="Invoices by Status" class="sapUiTinyMarginTop">
+          <Table items="{rep>/invoicesByStatus}">
+            <columns>
+              <Column><Text text="Status"/></Column>
+              <Column hAlign="End"><Text text="Count"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <ObjectStatus text="{rep>status}" state="{path:'rep>status', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+                  <Text text="{rep>count}" textAlign="End"/>
+                  <Text text="{rep>amount}" textAlign="End"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <Panel headerText="Credit Exposure (Top Customers)" class="sapUiTinyMarginTop">
+          <Table items="{rep>/topCredit}">
+            <columns>
+              <Column><Text text="Customer"/></Column>
+              <Column hAlign="End"><Text text="Credit Limit"/></Column>
+              <Column hAlign="End"><Text text="Used Credit"/></Column>
+              <Column hAlign="End"><Text text="Util %"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{rep>customerName}"/>
+                  <Text text="{rep>creditLimit}" textAlign="End"/>
+                  <Text text="{rep>usedCredit}" textAlign="End"/>
+                  <ObjectNumber number="{rep>utilPct}" unit="%" state="{rep>utilState}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

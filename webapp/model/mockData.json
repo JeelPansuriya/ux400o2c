@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "seq": {
+      "customer": 1003,
+      "product": 2004,
+      "order": 3002,
+      "item": 4005,
+      "approval": 5001,
+      "invoice": 6001,
+      "payment": 7001
+    }
+  },
+  "customers": [
+    {
+      "customerId": "C1001",
+      "customerName": "Alpine Retail GmbH",
+      "email": "orders@alpine-retail.example",
+      "phone": "+49-89-000-100",
+      "address": "Leopoldstr. 1, 80802 Munich, DE",
+      "creditLimit": 20000,
+      "usedCredit": 4500,
+      "status": "ACTIVE"
+    },
+    {
+      "customerId": "C1002",
+      "customerName": "Blue Ocean Trading",
+      "email": "ap@blue-ocean.example",
+      "phone": "+1-415-555-0100",
+      "address": "1 Market St, San Francisco, CA, US",
+      "creditLimit": 12000,
+      "usedCredit": 11000,
+      "status": "ACTIVE"
+    },
+    {
+      "customerId": "C1003",
+      "customerName": "Contoso Wholesale",
+      "email": "sales@contoso.example",
+      "phone": "+44-20-5550-9000",
+      "address": "10 Downing St, London, UK",
+      "creditLimit": 5000,
+      "usedCredit": 0,
+      "status": "INACTIVE"
+    }
+  ],
+  "products": [
+    {
+      "productId": "P2001",
+      "productName": "Laptop Pro 14",
+      "category": "Hardware",
+      "price": 1499,
+      "stock": 35,
+      "status": "ACTIVE"
+    },
+    {
+      "productId": "P2002",
+      "productName": "Docking Station USB-C",
+      "category": "Accessories",
+      "price": 189,
+      "stock": 120,
+      "status": "ACTIVE"
+    },
+    {
+      "productId": "P2003",
+      "productName": "Office Suite Subscription (1y)",
+      "category": "Software",
+      "price": 99,
+      "stock": 9999,
+      "status": "ACTIVE"
+    },
+    {
+      "productId": "P2004",
+      "productName": "Legacy Mouse (Discontinued)",
+      "category": "Accessories",
+      "price": 9,
+      "stock": 0,
+      "status": "INACTIVE"
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "SO3001",
+      "customerId": "C1001",
+      "orderDate": "2026-04-01",
+      "totalAmount": 4500,
+      "creditStatus": "APPROVED",
+      "orderStatus": "APPROVED"
+    },
+    {
+      "orderId": "SO3002",
+      "customerId": "C1002",
+      "orderDate": "2026-04-10",
+      "totalAmount": 2500,
+      "creditStatus": "REQUIRES_APPROVAL",
+      "orderStatus": "PENDING_CREDIT"
+    }
+  ],
+  "orderItems": [
+    {
+      "itemId": "IT4001",
+      "orderId": "SO3001",
+      "productId": "P2001",
+      "quantity": 3,
+      "unitPrice": 1499,
+      "itemTotal": 4497
+    },
+    {
+      "itemId": "IT4002",
+      "orderId": "SO3001",
+      "productId": "P2002",
+      "quantity": 1,
+      "unitPrice": 189,
+      "itemTotal": 189
+    },
+    {
+      "itemId": "IT4003",
+      "orderId": "SO3002",
+      "productId": "P2001",
+      "quantity": 1,
+      "unitPrice": 1499,
+      "itemTotal": 1499
+    },
+    {
+      "itemId": "IT4004",
+      "orderId": "SO3002",
+      "productId": "P2002",
+      "quantity": 2,
+      "unitPrice": 189,
+      "itemTotal": 378
+    },
+    {
+      "itemId": "IT4005",
+      "orderId": "SO3002",
+      "productId": "P2003",
+      "quantity": 7,
+      "unitPrice": 99,
+      "itemTotal": 693
+    }
+  ],
+  "approvals": [
+    {
+      "approvalId": "AP5001",
+      "orderId": "SO3002",
+      "decision": "PENDING",
+      "remarks": "Auto-created: credit exceeded",
+      "approvedBy": "",
+      "approvedOn": ""
+    }
+  ],
+  "invoices": [
+    {
+      "invoiceId": "IV6001",
+      "orderId": "SO3001",
+      "invoiceDate": "2026-04-02",
+      "amount": 4500,
+      "dueDate": "2026-05-02",
+      "invoiceStatus": "OPEN"
+    }
+  ],
+  "payments": []
+}

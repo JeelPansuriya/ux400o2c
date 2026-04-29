@@ -1,0 +1,45 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Customers"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form">
+
+  <Page title="Customers">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Customer Master" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="{i18n>btnCreate}" icon="sap-icon://add" type="Emphasized" press=".onCreate" visible="{cust>/canEdit}"/>
+          <Button text="{i18n>btnEdit}" icon="sap-icon://edit" press=".onEdit" visible="{cust>/canEdit}"/>
+          <Button text="{i18n>btnDelete}" icon="sap-icon://delete" type="Negative" press=".onDelete" visible="{cust>/canEdit}"/>
+        </Toolbar>
+
+        <Table id="tblCustomers" items="{main>/customers}" mode="SingleSelectMaster" growing="true">
+          <columns>
+            <Column><Text text="Customer ID"/></Column>
+            <Column><Text text="Name"/></Column>
+            <Column><Text text="Email"/></Column>
+            <Column><Text text="Phone"/></Column>
+            <Column hAlign="End"><Text text="Credit Limit"/></Column>
+            <Column hAlign="End"><Text text="Used Credit"/></Column>
+            <Column><Text text="Status"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <ObjectIdentifier title="{main>customerId}" />
+                <Text text="{main>customerName}"/>
+                <Text text="{main>email}"/>
+                <Text text="{main>phone}"/>
+                <ObjectNumber number="{main>creditLimit}" />
+                <ObjectNumber number="{main>usedCredit}" />
+                <ObjectStatus text="{main>status}" state="{path:'main>status', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

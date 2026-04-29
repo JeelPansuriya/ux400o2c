@@ -1,0 +1,42 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Products"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="Products">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Toolbar>
+          <Title text="Product Master" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="{i18n>btnCreate}" icon="sap-icon://add" type="Emphasized" press=".onCreate" visible="{prod>/canEdit}"/>
+          <Button text="{i18n>btnEdit}" icon="sap-icon://edit" press=".onEdit" visible="{prod>/canEdit}"/>
+          <Button text="{i18n>btnDelete}" icon="sap-icon://delete" type="Negative" press=".onDelete" visible="{prod>/canEdit}"/>
+        </Toolbar>
+
+        <Table id="tblProducts" items="{main>/products}" mode="SingleSelectMaster" growing="true">
+          <columns>
+            <Column><Text text="Product ID"/></Column>
+            <Column><Text text="Name"/></Column>
+            <Column><Text text="Category"/></Column>
+            <Column hAlign="End"><Text text="Price"/></Column>
+            <Column hAlign="End"><Text text="Stock"/></Column>
+            <Column><Text text="Status"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <ObjectIdentifier title="{main>productId}" />
+                <Text text="{main>productName}"/>
+                <Text text="{main>category}"/>
+                <ObjectNumber number="{main>price}" />
+                <ObjectNumber number="{main>stock}" />
+                <ObjectStatus text="{main>status}" state="{path:'main>status', formatter:'o2c.prototype.model.formatter.statusState'}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

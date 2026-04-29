@@ -1,0 +1,72 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "o2c.prototype",
+    "type": "application",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" },
+    "i18n": "i18n/i18n.properties"
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.tnt": {},
+        "sap.ui.layout": {},
+        "sap.suite.ui.microchart": {}
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "o2c.prototype.i18n.i18n" }
+      }
+    },
+    "rootView": {
+      "viewName": "o2c.prototype.view.App",
+      "type": "XML",
+      "id": "App"
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "o2c.prototype.view",
+        "controlId": "appNav",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        { "pattern": "", "name": "dashboard", "target": "dashboard" },
+        { "pattern": "customers", "name": "customers", "target": "customers" },
+        { "pattern": "products", "name": "products", "target": "products" },
+        { "pattern": "orders", "name": "orders", "target": "orders" },
+        { "pattern": "orderCreate", "name": "orderCreate", "target": "orderCreate" },
+        { "pattern": "creditCheck/{orderId}", "name": "creditCheck", "target": "creditCheck" },
+        { "pattern": "approvals", "name": "approvals", "target": "approvals" },
+        { "pattern": "invoices", "name": "invoices", "target": "invoices" },
+        { "pattern": "payments", "name": "payments", "target": "payments" },
+        { "pattern": "reports", "name": "reports", "target": "reports" }
+      ],
+      "targets": {
+        "dashboard": { "viewName": "Dashboard" },
+        "customers": { "viewName": "Customers" },
+        "products": { "viewName": "Products" },
+        "orders": { "viewName": "Orders" },
+        "orderCreate": { "viewName": "OrderCreate" },
+        "creditCheck": { "viewName": "CreditCheck" },
+        "approvals": { "viewName": "Approvals" },
+        "invoices": { "viewName": "Invoices" },
+        "payments": { "viewName": "Payments" },
+        "reports": { "viewName": "Reports" }
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.CreditCheck"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form">
+
+  <Page title="Credit Check">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Panel headerText="Order Summary">
+          <content>
+            <f:SimpleForm editable="false" layout="ResponsiveGridLayout">
+              <Label text="Order ID"/>
+              <Text text="{cc>/order/orderId}" class="mono"/>
+
+              <Label text="Customer"/>
+              <Text text="{cc>/customer/customerName} ({cc>/customer/customerId})"/>
+
+              <Label text="Order Date"/>
+              <Text text="{cc>/order/orderDate}"/>
+
+              <Label text="Total Amount"/>
+              <ObjectNumber number="{cc>/order/totalAmount}" />
+
+              <Label text="Credit Limit"/>
+              <ObjectNumber number="{cc>/customer/creditLimit}"/>
+
+              <Label text="Used Credit"/>
+              <ObjectNumber number="{cc>/customer/usedCredit}"/>
+
+              <Label text="Available Credit"/>
+              <ObjectNumber number="{cc>/available}" />
+
+              <Label text="Credit Status"/>
+              <ObjectStatus text="{cc>/order/creditStatus}" state="{cc>/creditState}"/>
+
+              <Label text="Order Status"/>
+              <ObjectStatus text="{cc>/order/orderStatus}" state="{cc>/orderState}"/>
+            </f:SimpleForm>
+          </content>
+        </Panel>
+
+        <Panel headerText="Items" class="sapUiTinyMarginTop">
+          <Table items="{cc>/items}">
+            <columns>
+              <Column><Text text="Product"/></Column>
+              <Column hAlign="End"><Text text="Qty"/></Column>
+              <Column hAlign="End"><Text text="Unit"/></Column>
+              <Column hAlign="End"><Text text="Total"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <cells>
+                  <Text text="{cc>productText}"/>
+                  <Text text="{cc>quantity}" textAlign="End"/>
+                  <Text text="{cc>unitPrice}" textAlign="End"/>
+                  <Text text="{cc>itemTotal}" textAlign="End"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+
+        <Toolbar class="sapUiTinyMarginTop">
+          <ToolbarSpacer/>
+          <Button text="Go to Approvals" icon="sap-icon://approvals" press=".onGoApprovals" visible="{cc>/showGoApprovals}"/>
+          <Button text="Go to Invoices" icon="sap-icon://invoice" press=".onGoInvoices" visible="{cc>/showGoInvoices}"/>
+          <Button text="Back to Orders" icon="sap-icon://nav-back" press=".onBack"/>
+        </Toolbar>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

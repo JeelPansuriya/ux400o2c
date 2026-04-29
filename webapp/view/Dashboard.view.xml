@@ -1,0 +1,93 @@
+<mvc:View
+  controllerName="o2c.prototype.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:mc="sap.suite.ui.microchart"
+  xmlns:f="sap.ui.layout.form">
+
+  <Page title="Dashboard" showHeader="true">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <HBox class="kpiRow" wrap="Wrap">
+          <GenericTile header="Orders" subheader="Total Orders">
+            <TileContent>
+              <NumericContent value="{dash>/kpi/orders}" scale="" withMargin="false" />
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Pending Credit" subheader="Requires action">
+            <TileContent>
+              <NumericContent value="{dash>/kpi/pendingCredit}" indicator="Down" valueColor="Critical" withMargin="false"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Open Invoices" subheader="Billing / AR">
+            <TileContent>
+              <NumericContent value="{dash>/kpi/openInvoices}" valueColor="Critical" withMargin="false"/>
+            </TileContent>
+          </GenericTile>
+
+          <GenericTile header="Payments Posted" subheader="Count">
+            <TileContent>
+              <NumericContent value="{dash>/kpi/payments}" valueColor="Good" withMargin="false"/>
+            </TileContent>
+          </GenericTile>
+        </HBox>
+
+        <Toolbar class="sapUiTinyMarginTop">
+          <Title text="Quick Actions" level="H3"/>
+          <ToolbarSpacer/>
+          <Button text="Create Order" type="Emphasized" icon="sap-icon://create-form" press=".onCreateOrder" visible="{dash>/canCreateOrder}"/>
+          <Button text="Approvals" icon="sap-icon://approvals" press=".onApprovals" visible="{dash>/canApprove}"/>
+          <Button text="Invoices" icon="sap-icon://invoice" press=".onInvoices" visible="{dash>/canInvoice}"/>
+          <Button text="Payments" icon="sap-icon://money-bills" press=".onPayments" visible="{dash>/canPay}"/>
+        </Toolbar>
+
+        <HBox wrap="Wrap" class="sapUiTinyMarginTop">
+          <VBox width="24rem" class="sapUiSmallMarginEnd">
+            <Title text="Credit Utilization" level="H3"/>
+            <mc:RadialMicroChart
+              size="M"
+              percentage="{dash>/creditUtilPct}"
+              valueColor="{dash>/creditUtilColor}" />
+            <Text text="{dash>/creditUtilText}" />
+          </VBox>
+
+          <VBox width="24rem">
+            <Title text="Order Status Mix" level="H3"/>
+            <mc:ColumnMicroChart>
+              <mc:columns>
+                <mc:ColumnMicroChartData value="{dash>/mix/approved}" color="Good" label="Approved"/>
+                <mc:ColumnMicroChartData value="{dash>/mix/pending}" color="Critical" label="Pending"/>
+                <mc:ColumnMicroChartData value="{dash>/mix/rejected}" color="Error" label="Rejected"/>
+              </mc:columns>
+            </mc:ColumnMicroChart>
+          </VBox>
+        </HBox>
+
+        <Panel headerText="Recent Orders" class="sapUiTinyMarginTop">
+          <Table items="{dash>/recentOrders}" mode="None">
+            <columns>
+              <Column><Text text="Order"/></Column>
+              <Column><Text text="Customer"/></Column>
+              <Column hAlign="End"><Text text="Amount"/></Column>
+              <Column><Text text="Credit"/></Column>
+              <Column><Text text="Status"/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Active" press=".onOpenOrder">
+                <cells>
+                  <ObjectIdentifier title="{dash>orderId}" text="{dash>orderDate}"/>
+                  <Text text="{dash>customerName}"/>
+                  <ObjectNumber number="{dash>totalAmount}" unit="" state="None"/>
+                  <ObjectStatus text="{dash>creditStatus}" state="{dash>creditState}"/>
+                  <ObjectStatus text="{dash>orderStatus}" state="{dash>orderState}"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
